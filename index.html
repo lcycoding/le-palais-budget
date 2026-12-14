@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>頤宮 Le Palais 六人桌菜單推薦｜3000 / 4000 / 5000 價位帶</title>
+  <meta name="description" content="君品酒店頤宮中餐廳六人桌 3,000 / 4,000 / 5,000 價位帶推薦菜單，內建信用卡 85 折（僅餐食原價，不含服務費與茶資）一鍵即時試算。" />
+  <meta property="og:title" content="頤宮 Le Palais｜六人桌菜單推薦與信用卡 85 折試算" />
+  <meta property="og:description" content="NT$3,000 / $4,000 / $5,000 三種六人桌配置，支援一鍵切換信用卡 85 折與即時微調份數。" />
+  <meta property="og:type" content="website" />
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --surface: #ffffff;
+      --surface-soft: #faf8f4;
+      --border: #e6dfd5;
+      --border-strong: #d4c8b8;
+      --ink: #221d1a;
+      --muted: #6c6259;
+      --primary: #8c2d23;
+      --primary-hover: #73231a;
+      --primary-soft: #fdf2f0;
+      --gold: #9a7432;
+      --gold-soft: #fbf5e9;
+      --success: #1f6b4b;
+      --success-soft: #edf7f2;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 2px 12px rgba(34, 29, 26, 0.05);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Header */
+    .header-card {
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid #eadbc0;
+    }
+
+    .title {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .subtitle {
+      margin: 6px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* 85折 Toggle Button */
+    .discount-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    .discount-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 16px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      font-family: inherit;
+    }
+
+    .discount-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .discount-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(140, 45, 35, 0.22);
+    }
+
+    .discount-btn-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .switch-track {
+      position: relative;
+      width: 42px;
+      height: 24px;
+      border-radius: 999px;
+      background: #d9d0c4;
+      transition: background 0.18s ease;
+      flex-shrink: 0;
+    }
+
+    .discount-btn.active .switch-track {
+      background: rgba(255, 255, 255, 0.92);
+    }
+
+    .switch-thumb {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--ink);
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+
+    .discount-btn.active .switch-thumb {
+      transform: translateX(18px);
+      background: var(--primary);
+    }
+
+    .discount-hint {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    /* Tier Tabs */
+    .tabs-divider {
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+    }
+
+    .tabs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .tier-tab {
+      text-align: left;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .tier-tab:hover {
+      background: var(--surface-soft);
+      border-color: var(--border-strong);
+    }
+
+    .tier-tab.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .tier-tab-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .tier-badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--surface-soft);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+
+    .tier-tab.active .tier-badge {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .tier-pp {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .tier-tab.active .tier-pp {
+      color: var(--primary);
+    }
+
+    .tier-name {
+      margin-top: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .tier-desc {
+      margin-top: 3px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .kpi-card {
+      padding: 16px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .kpi-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .mode-badge {
+      padding: 1px 7px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--surface-soft);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .mode-badge.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .kpi-val {
+      margin-top: 6px;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .kpi-val.saved { color: var(--success); }
+    .kpi-val.muted { color: #a09589; }
+
+    .kpi-sub {
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .breakdown-list {
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 12px;
+    }
+
+    .breakdown-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .breakdown-row span:first-child { color: var(--muted); }
+    .breakdown-row span:last-child { font-weight: 700; color: var(--ink); }
+
+    /* Menu Section */
+    .menu-card {
+      overflow: hidden;
+    }
+
+    .menu-banner {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .menu-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .menu-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .menu-count {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .menu-sub {
+      margin: 5px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+      max-width: 660px;
+    }
+
+    .banner-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-secondary {
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-hidden { display: none; }
+
+    .category-group {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .category-group:last-child { border-bottom: none; }
+
+    .category-title {
+      margin: 0 0 12px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .dish-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .dish-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      transition: opacity 0.15s ease;
+    }
+
+    .dish-row.zero {
+      opacity: 0.48;
+      background: #f3efe9;
+    }
+
+    .dish-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .dish-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .dish-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .dish-unit {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .tag-preorder {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 1px 7px;
+      border-radius: 5px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid #eadbc0;
+    }
+
+    .tag-nodiscount {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 1px 7px;
+      border-radius: 5px;
+      background: #f0ece6;
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .dish-note {
+      margin: 4px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .dish-controls {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    .stepper button {
+      width: 28px;
+      height: 28px;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stepper button:hover {
+      background: var(--surface-soft);
+      color: var(--primary);
+    }
+
+    .stepper span {
+      width: 30px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .price-box {
+      min-width: 92px;
+      text-align: right;
+    }
+
+    .price-main {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .price-main.discounted {
+      color: var(--primary);
+    }
+
+    .price-orig {
+      font-size: 12px;
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .price-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .formula-bar {
+      padding: 14px 20px;
+      background: var(--surface-soft);
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .formula-text { color: var(--muted); }
+    .formula-total { font-weight: 800; color: var(--ink); font-size: 13px; }
+
+    /* Comparison Table */
+    .section-card {
+      padding: 18px 20px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .section-hint {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+      font-size: 13px;
+    }
+
+    th {
+      text-align: left;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 10px 10px 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th.num, td.num { text-align: right; padding-right: 0; padding-left: 10px; }
+
+    td {
+      padding: 12px 10px 12px 0;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+
+    tbody tr {
+      cursor: pointer;
+      transition: background 0.14s ease;
+    }
+
+    tbody tr:hover { background: var(--surface-soft); }
+    tbody tr.selected { background: var(--primary-soft); }
+
+    .dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--border-strong);
+      margin-right: 7px;
+    }
+
+    tr.selected .dot { background: var(--primary); }
+
+    .sub-num {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .sub-save {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--success);
+    }
+
+    .highlight-price {
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    /* Notes */
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .note-box {
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .note-box-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .note-box ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .note-box li + li { margin-top: 4px; }
+    .note-box strong { color: var(--ink); }
+
+    /* Responsive */
+    @media (max-width: 820px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .tabs-grid { grid-template-columns: 1fr; }
+      .notes-grid { grid-template-columns: 1fr; }
+      .discount-wrap { width: 100%; align-items: stretch; }
+      .discount-hint { text-align: left; }
+    }
+
+    @media (max-width: 600px) {
+      .container { padding: 14px 12px 36px; }
+      .header-card { padding: 16px; }
+      .title { font-size: 20px; }
+      .kpi-val { font-size: 22px; }
+      .dish-row { flex-direction: column; align-items: stretch; }
+      .dish-controls {
+        justify-content: space-between;
+        padding-top: 10px;
+        border-top: 1px dashed var(--border);
+      }
+      .menu-banner, .category-group, .section-card { padding: 14px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Header -->
+    <header class="card header-card">
+      <div class="header-top">
+        <div>
+          <div class="brand-meta">
+            <span class="pill">君品酒店 17F</span>
+            <span>米其林三星九連霸粵菜</span>
+            <span>•</span>
+            <span>6 人桌專屬配置</span>
+          </div>
+          <h1 class="title">頤宮中餐廳 Le Palais｜六人桌菜單推薦</h1>
+          <p class="subtitle">依人均 NT$3,000 / $4,000 / $5,000 價位帶規劃，支援即時微調份數與信用卡 85 折一鍵試算。</p>
+        </div>
+
+        <div class="discount-wrap">
+          <button id="discountToggleBtn" type="button" class="discount-btn" aria-pressed="false">
+            <span class="discount-btn-left">
+              <span>💳</span>
+              <span id="discountBtnLabel">一鍵套用信用卡 85 折</span>
+            </span>
+            <span class="switch-track"><span class="switch-thumb"></span></span>
+          </button>
+          <p class="discount-hint">僅餐食原價享 85 折，不含 10% 服務費及茶水</p>
+        </div>
+      </div>
+
+      <div class="tabs-divider">
+        <div class="tabs-grid" role="tablist" aria-label="預算價位帶">
+          <button type="button" role="tab" data-tier="3000" class="tier-tab active">
+            <div class="tier-tab-head">
+              <span class="tier-badge">NT$3,000 價位帶</span>
+              <span class="tier-pp tabular-nums" data-tier-pp="3000">—</span>
+            </div>
+            <div class="tier-name">經典入門・指定招牌桌</div>
+            <div class="tier-desc">完整收錄指定 12 品項，烤鴨乳豬港點一次到位</div>
+          </button>
+
+          <button type="button" role="tab" data-tier="4000" class="tier-tab">
+            <div class="tier-tab-head">
+              <span class="tier-badge">NT$4,000 價位帶</span>
+              <span class="tier-pp tabular-nums" data-tier-pp="4000">—</span>
+            </div>
+            <div class="tier-name">經典升級・海陸港點宴</div>
+            <div class="tier-desc">升級叉燒皇、鮑魚燒賣、粉絲蝦煲與油浸筍殼魚</div>
+          </button>
+
+          <button type="button" role="tab" data-tier="5000" class="tier-tab">
+            <div class="tier-tab-head">
+              <span class="tier-badge">NT$5,000 價位帶</span>
+              <span class="tier-pp tabular-nums" data-tier-pp="5000">—</span>
+            </div>
+            <div class="tier-name">尊榮宴客・三星海珍席</div>
+            <div class="tier-desc">一人一盅古法冬瓜帽、米皇菜苗與手磨杏仁茶</div>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- KPI Cards -->
+    <section class="kpi-grid" aria-label="費用試算摘要">
+      <div class="kpi-card">
+        <div class="kpi-label">
+          <span>每人平均（6人分攤）</span>
+          <span id="modeBadge" class="mode-badge">原價</span>
+        </div>
+        <div id="kpiPerPerson" class="kpi-val tabular-nums">—</div>
+        <div id="kpiPerPersonSub" class="kpi-sub tabular-nums">—</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label"><span>全桌實付總計（含服務費）</span></div>
+        <div id="kpiGrandTotal" class="kpi-val tabular-nums">—</div>
+        <div id="kpiGrandTotalSub" class="kpi-sub tabular-nums">—</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label"><span>信用卡 85 折現省</span></div>
+        <div id="kpiSaved" class="kpi-val muted tabular-nums">—</div>
+        <div id="kpiSavedSub" class="kpi-sub">—</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label"><span>帳單結構明細</span></div>
+        <div class="breakdown-list tabular-nums">
+          <div class="breakdown-row">
+            <span id="breakdownFoodLabel">餐食原價</span>
+            <span id="breakdownFood">—</span>
+          </div>
+          <div class="breakdown-row">
+            <span>茶資（無折扣）</span>
+            <span id="breakdownTea">—</span>
+          </div>
+          <div class="breakdown-row">
+            <span>原價 10% 服務費</span>
+            <span id="breakdownService">—</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu Details -->
+    <main class="card menu-card">
+      <div class="menu-banner">
+        <div>
+          <div class="menu-title-row">
+            <h2 id="tierTitle" class="menu-title">—</h2>
+            <span id="tierDishCount" class="menu-count">—</span>
+          </div>
+          <p id="tierSubtitle" class="menu-sub">—</p>
+        </div>
+        <div class="banner-actions">
+          <button id="copyListBtn" type="button" class="btn-secondary">📋 複製點菜清單</button>
+          <button id="resetQtyBtn" type="button" class="btn-secondary btn-hidden">↺ 還原預設份數</button>
+        </div>
+      </div>
+
+      <div id="menuContainer"></div>
+
+      <div class="formula-bar">
+        <div id="formulaText" class="formula-text">—</div>
+        <div id="footerTotalLine" class="formula-total tabular-nums">—</div>
+      </div>
+    </main>
+
+    <!-- Quick Comparison -->
+    <section class="card section-card">
+      <div class="section-head">
+        <h3 class="section-title">三種價位帶快速對照（六人桌預設份數）</h3>
+        <span class="section-hint">點擊列可切換至該菜單</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>價位帶方案</th>
+              <th>核心升級亮點</th>
+              <th class="num">原價總計 / 人均</th>
+              <th class="num">85折實付 / 人均</th>
+            </tr>
+          </thead>
+          <tbody id="comparisonBody" class="tabular-nums"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Notes -->
+    <section class="card section-card">
+      <div class="section-head">
+        <h3 class="section-title">訂位、預訂菜色與信用卡 85 折注意事項</h3>
+      </div>
+      <div class="notes-grid">
+        <div class="note-box">
+          <div class="note-box-title">💳 信用卡 85 折實務提醒</div>
+          <ul>
+            <li>依君品酒店信用卡規範，頤宮優惠多限 <strong>6 位（含）以內</strong>、開放座位區（不含包廂）且需使用<strong>實體信用卡</strong>刷付全額。</li>
+            <li>折扣僅折抵<strong>餐食原價</strong>；茶水酒水不折扣，且 10% 服務費依「餐點＋茶水原價」計算。</li>
+            <li>國定連假、母親節週末、除夕春節及平安夜／跨年等特殊節日通常不適用，訂位時請向訂席人員確認卡別規則。</li>
+          </ul>
+        </div>
+        <div class="note-box">
+          <div class="note-box-title">🦆 必預訂菜色與用餐規範</div>
+          <ul>
+            <li><strong>訂位時同步預訂</strong>：火焰片皮鴨四吃、化皮燒乳豬、頤宮叉燒皇、古法冬瓜帽、油浸筍殼魚；蘿蔔絲酥餅、炸豆腐奶、爆漿芝麻球現做需 20–30 分鐘，也可先電話保留。</li>
+            <li><strong>服裝規定</strong>：Smart Casual，男士及 8 歲以上男童需著長褲與包鞋含襪（禁止短褲、拖鞋、涼鞋、背心）。</li>
+            <li><strong>價格說明</strong>：本表以頤宮近年單點實訪價位估算（時價活魚依當日秤重計價），實際金額以現場菜單為準。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    const GUESTS = 6;
+    const DISCOUNT_RATE = 0.85;
+    const SERVICE_RATE = 0.10;
+
+    const MENU_TIERS = {
+      '3000': {
+        id: '3000',
+        badge: 'NT$3,000 價位帶',
+        title: '經典入門・指定招牌六人桌',
+        subtitle: '完整依照指定 12 品項編排：集結火焰片皮鴨四吃、化皮燒乳豬、500盤盤王春風得意腸、隱藏版花椒燒蛋與必吃炸豆腐奶。',
+        highlight: '指定 12 品項全收錄｜烤鴨四吃＋乳豬＋隱藏花椒燒蛋',
+        items: [
+          { id: '3k-1', category: '開胃冷盤', name: '荔枝蕃茄', unitLabel: '1 例', unitPrice: 480, defaultQty: 1, discountable: true, preorder: false, note: '清爽果香酸甜開胃，平衡後續燒味油脂' },
+          { id: '3k-2', category: '精選港點', name: '春風得意腸', unitLabel: '1 份（6入）', unitPrice: 1280, defaultQty: 1, discountable: true, preorder: true, note: '500盤「盤王」招牌，脆油條包覆彈牙蝦肉與滑嫩腸粉' },
+          { id: '3k-3', category: '精選港點', name: '金銀蒜蛋香莧菜餃', unitLabel: '1 份（3入）', unitPrice: 480, defaultQty: 2, discountable: true, preorder: false, note: '米其林指南點名推薦，鹹蛋皮蛋與莧菜鮮香細緻（點2份共6入）' },
+          { id: '3k-4', category: '精選港點', name: '蘿蔔絲酥餅', unitLabel: '1 份（3入）', unitPrice: 580, defaultQty: 2, discountable: true, preorder: true, note: '層層酥鬆不膩，現烤需等20分鐘建議先留（點2份共6入）' },
+          { id: '3k-5', category: '鎮店燒味與烤鴨', name: '化皮燒乳豬', unitLabel: '1 例（8塊）', unitPrice: 1880, defaultQty: 1, discountable: true, preorder: true, note: '表皮酥脆如餅乾、底層無厚重肥油，訂位必留' },
+          { id: '3k-6', category: '鎮店燒味與烤鴨', name: '火焰片皮鴨四吃', unitLabel: '1 隻', unitPrice: 5880, defaultQty: 1, discountable: true, preorder: true, note: '桌邊點火秀＋青蔥/原味捲餅、冰梅醬鴨腿、生菜鴨鬆、鴨架粥或酸菜鴨湯' },
+          { id: '3k-7', category: '熱炒與時令時蔬', name: '花椒燒蛋', unitLabel: '1 例', unitPrice: 980, defaultQty: 1, discountable: true, preorder: false, note: '老饕激推隱藏菜色，花椒麻香肉末襯焦邊滑嫩煎蛋' },
+          { id: '3k-8', category: '熱炒與時令時蔬', name: '上湯翡翠娃娃菜', unitLabel: '1 例', unitPrice: 980, defaultQty: 1, discountable: true, preorder: false, note: '濃郁粵式上湯慢煨嫩娃娃菜，溫潤清甜' },
+          { id: '3k-9', category: '熱炒與時令時蔬', name: '頭水紫菜炒菠A菜', unitLabel: '1 例', unitPrice: 880, defaultQty: 1, discountable: true, preorder: false, note: '菠菜、A菜雙蔬快炒佐鮮嫩頭水紫菜，清爽解膩' },
+          { id: '3k-10', category: '經典甜品', name: '炸豆腐奶', unitLabel: '1 入（對切）', unitPrice: 480, defaultQty: 3, discountable: true, preorder: true, note: '陝西名點外酥撒糖霜、內餡溫熱牽絲起司，建議3份對切每人半份' },
+          { id: '3k-11', category: '經典甜品', name: '鎮店馬拉糕', unitLabel: '1 籠（切6塊）', unitPrice: 380, defaultQty: 1, discountable: true, preorder: false, note: '老麵發酵極致蓬鬆，散發淡雅焦糖香，完美收尾' },
+          { id: '3k-12', category: '品茗茶資', name: '有機龍眼花茶', unitLabel: '1 位', unitPrice: 250, defaultQty: 6, discountable: false, preorder: false, note: '無咖啡因、花蜜香氣淡雅清甜，午晚宴皆宜（茶資不適用85折）' }
+        ]
+      },
+      '4000': {
+        id: '4000',
+        badge: 'NT$4,000 價位帶',
+        title: '經典升級・海陸港點饗宴',
+        subtitle: '在烤鴨與乳豬基礎上，加入限量頤宮叉燒皇、鮑魚雞肉燒賣，並升級秘製粉絲蝦煲與油浸筍殼魚兩道粵菜海鮮大菜，宴客氣派加倍。',
+        highlight: '雙燒味（乳豬＋叉燒皇）＋鮑魚燒賣＋粉絲蝦煲＋油浸筍殼魚',
+        items: [
+          { id: '4k-1', category: '開胃冷盤', name: '荔枝蕃茄', unitLabel: '1 例', unitPrice: 480, defaultQty: 1, discountable: true, preorder: false, note: '冰涼酸甜開胃小點，喚醒味蕾' },
+          { id: '4k-2', category: '精選港點', name: '春風得意腸', unitLabel: '1 份（6入）', unitPrice: 1280, defaultQty: 1, discountable: true, preorder: true, note: '500盤「盤王」，脆口油條蝦肉與滑嫩腸粉' },
+          { id: '4k-3', category: '精選港點', name: '鮑魚雞肉燒賣', unitLabel: '1 份（3入）', unitPrice: 780, defaultQty: 2, discountable: true, preorder: false, note: '整顆滷製Q彈小鮑魚佐鮮香雞肉燒賣（點2份共6入）' },
+          { id: '4k-4', category: '精選港點', name: '蘿蔔絲酥餅', unitLabel: '1 份（3入）', unitPrice: 580, defaultQty: 2, discountable: true, preorder: true, note: '細切白蘿蔔絲佐火腿鮮香，酥皮乾爽（點2份共6入）' },
+          { id: '4k-5', category: '鎮店燒味與烤鴨', name: '化皮燒乳豬', unitLabel: '1 例（8塊）', unitPrice: 1880, defaultQty: 1, discountable: true, preorder: true, note: '極致脆皮乳豬，無多餘油脂感' },
+          { id: '4k-6', category: '鎮店燒味與烤鴨', name: '頤宮叉燒皇', unitLabel: '1 例（8塊）', unitPrice: 1680, defaultQty: 1, discountable: true, preorder: true, note: '稀少梅頭肉部位，麥芽糖蜜汁焦香軟嫩，需提前預訂' },
+          { id: '4k-7', category: '鎮店燒味與烤鴨', name: '火焰片皮鴨四吃', unitLabel: '1 隻', unitPrice: 5880, defaultQty: 1, discountable: true, preorder: true, note: '鎮店之寶桌邊火焰秀，一鴨四吃滿足感拉滿' },
+          { id: '4k-8', category: '粵菜海鮮與時蔬', name: '秘製粉絲蝦煲', unitLabel: '1 例', unitPrice: 1880, defaultQty: 1, discountable: true, preorder: false, note: '飽滿大明蝦搭吸飽高湯與蝦膏香氣的煲仔冬粉' },
+          { id: '4k-9', category: '粵菜海鮮與時蔬', name: '油浸筍殼魚', unitLabel: '1 尾（估）', unitPrice: 2680, defaultQty: 1, discountable: true, preorder: true, note: '粵菜考驗火候之經典鮮魚，魚鱗香酥、魚肉細嫩多汁（時價）' },
+          { id: '4k-10', category: '粵菜海鮮與時蔬', name: '上湯翡翠娃娃菜', unitLabel: '1 例', unitPrice: 980, defaultQty: 1, discountable: true, preorder: false, note: '濃醇上湯煨煮時蔬，為海陸主菜收斂解膩' },
+          { id: '4k-11', category: '經典甜品', name: '炸豆腐奶', unitLabel: '1 入（對切）', unitPrice: 480, defaultQty: 3, discountable: true, preorder: true, note: '外脆內滑牽絲奶香起司，3份對切每人半份' },
+          { id: '4k-12', category: '經典甜品', name: '爆漿芝麻球', unitLabel: '1 份（3入）', unitPrice: 480, defaultQty: 2, discountable: true, preorder: true, note: '現炸薄Q外皮包裹香濃有機黑芝麻流沙（點2份共6入）' },
+          { id: '4k-13', category: '品茗茶資', name: '北埔白毫烏龍（或有機龍眼花茶）', unitLabel: '1 位', unitPrice: 288, defaultQty: 6, discountable: false, preorder: false, note: '熟果蜜香東方美人茶，亦可換點無咖啡因有機龍眼花茶（茶資不折扣）' }
+        ]
+      },
+      '5000': {
+        id: '5000',
+        badge: 'NT$5,000 價位帶',
+        title: '尊榮宴客・三星海珍全席',
+        subtitle: '獻給重要慶生或商務宴請：納入頤宮頂級手工預訂菜「古法冬瓜帽」一人一盅、500盤評審盛讚「米皇百合菜苗」與每人一碗「澳門老店杏仁茶」。',
+        highlight: '古法冬瓜帽（一人一盅）＋油浸筍殼魚＋米皇菜苗＋手磨杏仁茶',
+        items: [
+          { id: '5k-1', category: '精選港點', name: '春風得意腸', unitLabel: '1 份（6入）', unitPrice: 1280, defaultQty: 1, discountable: true, preorder: true, note: '500盤「盤王」開場，滑、脆、鮮三重奏' },
+          { id: '5k-2', category: '精選港點', name: '鮑魚雞肉燒賣', unitLabel: '1 份（3入）', unitPrice: 780, defaultQty: 2, discountable: true, preorder: false, note: 'Q彈原顆小鮑魚搭配彈牙手工燒賣（點2份共6入）' },
+          { id: '5k-3', category: '鎮店燒味與烤鴨', name: '化皮燒乳豬', unitLabel: '1 例（8塊）', unitPrice: 1880, defaultQty: 1, discountable: true, preorder: true, note: '迎賓雙燒味之一，酥脆化皮零膩感' },
+          { id: '5k-4', category: '鎮店燒味與烤鴨', name: '頤宮叉燒皇', unitLabel: '1 例（8塊）', unitPrice: 1680, defaultQty: 1, discountable: true, preorder: true, note: '迎賓雙燒味之一，油花勻稱蜜汁焦香' },
+          { id: '5k-5', category: '鎮店燒味與烤鴨', name: '火焰片皮鴨四吃', unitLabel: '1 隻', unitPrice: 5880, defaultQty: 1, discountable: true, preorder: true, note: '全席靈魂主秀，桌邊點火炙皮與四吃饗宴' },
+          { id: '5k-6', category: '三星功夫海珍與時蔬', name: '古法冬瓜帽', unitLabel: '1 份（2入）', unitPrice: 2580, defaultQty: 3, discountable: true, preorder: true, note: '需提前預訂之頂規功夫菜，挖空冬瓜釀鮮蝦蟹肉以雞湯鮑汁細燉（3份共6盅，一人一盅）' },
+          { id: '5k-7', category: '三星功夫海珍與時蔬', name: '油浸筍殼魚', unitLabel: '1 尾（估）', unitPrice: 2680, defaultQty: 1, discountable: true, preorder: true, note: '外酥內嫩的粵式經典功夫鮮魚（時價估計）' },
+          { id: '5k-8', category: '三星功夫海珍與時蔬', name: '米皇百合菜苗（佐頭水紫菜）', unitLabel: '1 例', unitPrice: 1080, defaultQty: 1, discountable: true, preorder: false, note: '500盤評審激推，綿密白粥米皇煨嫩菠菜苗與鮮百合，點綴頭水紫菜清爽回神' },
+          { id: '5k-9', category: '經典甜品', name: '炸豆腐奶', unitLabel: '1 入（對切）', unitPrice: 480, defaultQty: 3, discountable: true, preorder: true, note: '招牌熱騰騰牽絲起司酥點，3份對切每人半份' },
+          { id: '5k-10', category: '經典甜品', name: '澳門老店杏仁茶', unitLabel: '1 碗', unitPrice: 580, defaultQty: 6, discountable: true, preorder: false, note: '南北杏古法細磨、溫潤濃香不死甜，尊榮收尾每人一碗' },
+          { id: '5k-11', category: '品茗茶資', name: '北埔白毫烏龍（或頂級高山烏龍）', unitLabel: '1 位', unitPrice: 288, defaultQty: 6, discountable: false, preorder: false, note: '茶香雅致襯托海珍風味，亦可改點無咖啡因有機龍眼花茶（茶資不折扣）' }
+        ]
+      }
+    };
+
+    let currentTierId = '3000';
+    let isDiscountActive = false;
+    const qtyState = {};
+
+    Object.values(MENU_TIERS).forEach(tier => {
+      tier.items.forEach(item => { qtyState[item.id] = item.defaultQty; });
+    });
+
+    function fmt(n) {
+      return 'NT$' + Math.round(n).toLocaleString('zh-TW');
+    }
+
+    function calculateTier(tierId, useDefault = false) {
+      const tier = MENU_TIERS[tierId];
+      let foodOriginal = 0;
+      let teaOriginal = 0;
+      let activeDishes = 0;
+
+      tier.items.forEach(item => {
+        const q = useDefault ? item.defaultQty : qtyState[item.id];
+        if (q > 0 && item.discountable) activeDishes += 1;
+        const line = item.unitPrice * q;
+        if (item.discountable) foodOriginal += line;
+        else teaOriginal += line;
+      });
+
+      const subtotalOriginal = foodOriginal + teaOriginal;
+      const serviceCharge = Math.round(subtotalOriginal * SERVICE_RATE);
+      const originalGrandTotal = subtotalOriginal + serviceCharge;
+
+      const foodDiscounted = Math.round(foodOriginal * DISCOUNT_RATE);
+      const discountSaved = foodOriginal - foodDiscounted;
+      const discountedGrandTotal = foodDiscounted + teaOriginal + serviceCharge;
+
+      return {
+        foodOriginal,
+        foodDiscounted,
+        teaOriginal,
+        subtotalOriginal,
+        serviceCharge,
+        originalGrandTotal,
+        originalPerPerson: Math.round(originalGrandTotal / GUESTS),
+        discountedGrandTotal,
+        discountedPerPerson: Math.round(discountedGrandTotal / GUESTS),
+        discountSaved,
+        activeDishes
+      };
+    }
+
+    function isTierModified(tierId) {
+      return MENU_TIERS[tierId].items.some(item => qtyState[item.id] !== item.defaultQty);
+    }
+
+    function renderAll() {
+      const btn = document.getElementById('discountToggleBtn');
+      const label = document.getElementById('discountBtnLabel');
+      btn.classList.toggle('active', isDiscountActive);
+      btn.setAttribute('aria-pressed', String(isDiscountActive));
+      label.textContent = isDiscountActive ? '已套用信用卡 85 折' : '一鍵套用信用卡 85 折';
+
+      // Tabs
+      document.querySelectorAll('.tier-tab').forEach(tab => {
+        const tid = tab.dataset.tier;
+        const calc = calculateTier(tid);
+        const pp = isDiscountActive ? calc.discountedPerPerson : calc.originalPerPerson;
+        tab.classList.toggle('active', tid === currentTierId);
+        tab.setAttribute('aria-selected', String(tid === currentTierId));
+        tab.querySelector(`[data-tier-pp="${tid}"]`).textContent = `${fmt(pp)}/人`;
+      });
+
+      // KPIs
+      const calc = calculateTier(currentTierId);
+      const activeTotal = isDiscountActive ? calc.discountedGrandTotal : calc.originalGrandTotal;
+      const activePP = isDiscountActive ? calc.discountedPerPerson : calc.originalPerPerson;
+
+      const modeBadge = document.getElementById('modeBadge');
+      modeBadge.textContent = isDiscountActive ? '85 折後' : '原價';
+      modeBadge.classList.toggle('active', isDiscountActive);
+
+      document.getElementById('kpiPerPerson').textContent = fmt(activePP);
+      document.getElementById('kpiPerPersonSub').textContent = isDiscountActive
+        ? `原價 ${fmt(calc.originalPerPerson)} / 人`
+        : `刷卡 85 折後約 ${fmt(calc.discountedPerPerson)} / 人`;
+
+      document.getElementById('kpiGrandTotal').textContent = fmt(activeTotal);
+      document.getElementById('kpiGrandTotalSub').textContent = isDiscountActive
+        ? `原價總計 ${fmt(calc.originalGrandTotal)}`
+        : `套用 85 折實付 ${fmt(calc.discountedGrandTotal)}`;
+
+      const savedEl = document.getElementById('kpiSaved');
+      if (isDiscountActive) {
+        savedEl.textContent = `-${fmt(calc.discountSaved)}`;
+        savedEl.className = 'kpi-val saved tabular-nums';
+        document.getElementById('kpiSavedSub').textContent = `每人省下 ${fmt(Math.round(calc.discountSaved / GUESTS))}（餐食 15% 折扣）`;
+      } else {
+        savedEl.textContent = fmt(0);
+        savedEl.className = 'kpi-val muted tabular-nums';
+        document.getElementById('kpiSavedSub').textContent = `開啟 85 折可立即省 ${fmt(calc.discountSaved)}`;
+      }
+
+      document.getElementById('breakdownFoodLabel').textContent = isDiscountActive ? '餐食 85 折後' : '餐食原價';
+      document.getElementById('breakdownFood').textContent = fmt(isDiscountActive ? calc.foodDiscounted : calc.foodOriginal);
+      document.getElementById('breakdownTea').textContent = fmt(calc.teaOriginal);
+      document.getElementById('breakdownService').textContent = fmt(calc.serviceCharge);
+
+      document.getElementById('formulaText').textContent = isDiscountActive
+        ? `試算公式：餐食原價 ${fmt(calc.foodOriginal)} × 85%（${fmt(calc.foodDiscounted)}）＋ 茶資 ${fmt(calc.teaOriginal)} ＋ 原價 10% 服務費 ${fmt(calc.serviceCharge)}`
+        : `試算公式：餐食原價 ${fmt(calc.foodOriginal)} ＋ 茶資 ${fmt(calc.teaOriginal)} ＋ 原價 10% 服務費 ${fmt(calc.serviceCharge)}`;
+      document.getElementById('footerTotalLine').textContent = `全桌 ${fmt(activeTotal)} ｜ 人均 ${fmt(activePP)}`;
+
+      // Menu
+      const tier = MENU_TIERS[currentTierId];
+      document.getElementById('tierTitle').textContent = tier.title;
+      document.getElementById('tierSubtitle').textContent = tier.subtitle;
+      document.getElementById('tierDishCount').textContent = `${calc.activeDishes} 道菜色＋茶資`;
+
+      const resetBtn = document.getElementById('resetQtyBtn');
+      resetBtn.classList.toggle('btn-hidden', !isTierModified(currentTierId));
+
+      const groups = [];
+      const groupMap = {};
+      tier.items.forEach(item => {
+        if (!groupMap[item.category]) {
+          groupMap[item.category] = [];
+          groups.push({ name: item.category, items: groupMap[item.category] });
+        }
+        groupMap[item.category].push(item);
+      });
+
+      const container = document.getElementById('menuContainer');
+      container.innerHTML = '';
+
+      groups.forEach(group => {
+        const sec = document.createElement('div');
+        sec.className = 'category-group';
+        sec.innerHTML = `<h3 class="category-title">${group.name}</h3><div class="dish-list"></div>`;
+        const list = sec.querySelector('.dish-list');
+
+        group.items.forEach(item => {
+          const q = qtyState[item.id];
+          const lineOriginal = item.unitPrice * q;
+          const lineFinal = (isDiscountActive && item.discountable)
+            ? Math.round(lineOriginal * DISCOUNT_RATE)
+            : lineOriginal;
+
+          const row = document.createElement('div');
+          row.className = `dish-row ${q === 0 ? 'zero' : ''}`;
+
+          const badges = [
+            item.preorder ? '<span class="tag-preorder">建議預訂</span>' : '',
+            (!item.discountable && isDiscountActive) ? '<span class="tag-nodiscount">茶水不折扣</span>' : ''
+          ].filter(Boolean).join('');
+
+          const priceHtml = (isDiscountActive && item.discountable && q > 0)
+            ? `<div class="price-orig">${fmt(lineOriginal)}</div><div class="price-main discounted">${fmt(lineFinal)}</div>`
+            : `<div class="price-main">${fmt(lineFinal)}</div><div class="price-sub">${fmt(item.unitPrice)} / ${item.unitLabel}</div>`;
+
+          row.innerHTML = `
+            <div class="dish-info">
+              <div class="dish-head">
+                <span class="dish-name">${item.name}</span>
+                <span class="dish-unit">${item.unitLabel}</span>
+                ${badges}
+              </div>
+              <p class="dish-note">${item.note}</p>
+            </div>
+            <div class="dish-controls">
+              <div class="stepper">
+                <button type="button" data-action="dec" data-item-id="${item.id}" aria-label="減少 ${item.name} 份數">−</button>
+                <span class="tabular-nums">${q}</span>
+                <button type="button" data-action="inc" data-item-id="${item.id}" aria-label="增加 ${item.name} 份數">+</button>
+              </div>
+              <div class="price-box tabular-nums">${priceHtml}</div>
+            </div>
+          `;
+          list.appendChild(row);
+        });
+
+        container.appendChild(sec);
+      });
+
+      // Comparison table
+      const tbody = document.getElementById('comparisonBody');
+      tbody.innerHTML = '';
+      ['3000', '4000', '5000'].forEach(tid => {
+        const t = MENU_TIERS[tid];
+        const c = calculateTier(tid, true);
+        const tr = document.createElement('tr');
+        if (tid === currentTierId) tr.classList.add('selected');
+        tr.innerHTML = `
+          <td><strong><span class="dot"></span>${t.badge}</strong></td>
+          <td style="color:var(--muted);font-size:12px;">${t.highlight}</td>
+          <td class="num">
+            <span class="${!isDiscountActive ? 'highlight-price' : ''}">${fmt(c.originalGrandTotal)}</span>
+            <span class="sub-num">${fmt(c.originalPerPerson)} / 人</span>
+          </td>
+          <td class="num">
+            <span class="${isDiscountActive ? 'highlight-price' : ''}">${fmt(c.discountedGrandTotal)}</span>
+            <span class="sub-save">${fmt(c.discountedPerPerson)} / 人（省 ${fmt(c.discountSaved)}）</span>
+          </td>
+        `;
+        tr.addEventListener('click', () => {
+          currentTierId = tid;
+          renderAll();
+        });
+        tbody.appendChild(tr);
+      });
+    }
+
+    document.getElementById('discountToggleBtn').addEventListener('click', () => {
+      isDiscountActive = !isDiscountActive;
+      renderAll();
+    });
+
+    document.querySelectorAll('.tier-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        currentTierId = tab.dataset.tier;
+        renderAll();
+      });
+    });
+
+    document.getElementById('menuContainer').addEventListener('click', e => {
+      const btn = e.target.closest('button[data-action]');
+      if (!btn) return;
+      const id = btn.dataset.itemId;
+      qtyState[id] = btn.dataset.action === 'inc'
+        ? Math.min(20, (qtyState[id] || 0) + 1)
+        : Math.max(0, (qtyState[id] || 0) - 1);
+      renderAll();
+    });
+
+    document.getElementById('resetQtyBtn').addEventListener('click', () => {
+      MENU_TIERS[currentTierId].items.forEach(item => { qtyState[item.id] = item.defaultQty; });
+      renderAll();
+    });
+
+    document.getElementById('copyListBtn').addEventListener('click', async () => {
+      const tier = MENU_TIERS[currentTierId];
+      const calc = calculateTier(currentTierId);
+      const lines = [
+        `【頤宮 Le Palais 六人桌菜單｜${tier.badge}】`,
+        ...tier.items
+          .filter(i => qtyState[i.id] > 0)
+          .map(i => `・${i.name} × ${qtyState[i.id]}（${i.unitLabel}）${i.preorder ? '[需預訂]' : ''}`),
+        '',
+        `原價總計（含10%服務費）：${fmt(calc.originalGrandTotal)}（人均 ${fmt(calc.originalPerPerson)}）`,
+        `信用卡85折實付（餐食85折＋茶資＋原價服務費）：${fmt(calc.discountedGrandTotal)}（人均 ${fmt(calc.discountedPerPerson)}，現省 ${fmt(calc.discountSaved)}）`
+      ];
+      const text = lines.join('\n');
+      const btn = document.getElementById('copyListBtn');
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = '✓ 已複製清單';
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        btn.textContent = '✓ 已複製清單';
+      }
+      setTimeout(() => { btn.textContent = '📋 複製點菜清單'; }, 2000);
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
